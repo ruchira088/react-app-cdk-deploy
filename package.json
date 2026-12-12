@@ -26,24 +26,23 @@
   "license": "UNLICENSED",
   "private": false,
   "peerDependencies": {
-    "aws-cdk-lib": "^2.276.0",
+    "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.0.0"
   },
   "dependencies": {
-    "simple-git": "^4.0.2"
+    "simple-git": "^4.3.0"
   },
   "devDependencies": {
-    "@swc/core": "^1.16.22",
+    "@swc/core": "^1.16.30",
     "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.19.2",
-    "aws-cdk-lib": "^2.276.0",
+    "@types/node": "^24.19.5",
+    "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.0.0",
     "jest": "^30.5.2",
     "typescript": "~7.0.2"
   },
   "allowScripts": {
-    "unrs-resolver@1.12.2": true,
-    "@swc/core@1.16.22": true
+    "@swc/core@1.16.30": true
   }
 }
