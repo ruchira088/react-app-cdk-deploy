@@ -59,7 +59,8 @@ describe("deployReactSpa — main branch", () => {
     })
     expect(props).toEqual({
       env: { account: "999999999999", region: "us-east-1" },
-      retainContent: true
+      retainContent: true,
+      terminationProtection: true
     })
   })
 
@@ -277,6 +278,36 @@ describe("deployReactSpa — content retention", () => {
 
     const [, , , , props] = ReactSpaStackMock.mock.calls[0]
     expect(props.retainContent).toBe(false)
+  })
+})
+
+describe("deployReactSpa — termination protection", () => {
+  test("protects the production stack from deletion", async () => {
+    process.env.ENVIRONMENT = "production"
+    mockBranch.mockResolvedValue({ current: "main" })
+
+    await deployReactSpa(baseConfig)
+
+    const [, , , , props] = ReactSpaStackMock.mock.calls[0]
+    expect(props.terminationProtection).toBe(true)
+  })
+
+  test("leaves staging unprotected", async () => {
+    mockBranch.mockResolvedValue({ current: "main" })
+
+    await deployReactSpa(baseConfig)
+
+    const [, , , , props] = ReactSpaStackMock.mock.calls[0]
+    expect(props.terminationProtection).toBe(false)
+  })
+
+  test("leaves a feature branch unprotected, so it can still be destroyed", async () => {
+    mockBranch.mockResolvedValue({ current: "feature-x" })
+
+    await deployReactSpa(baseConfig)
+
+    const [, , , , props] = ReactSpaStackMock.mock.calls[0]
+    expect(props.terminationProtection).toBe(false)
   })
 })
 

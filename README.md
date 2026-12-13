@@ -73,6 +73,8 @@ The artifact is uploaded in two passes. Everything except `index.html` is served
 
 Production deploys (`main` + `ENVIRONMENT=production`) set the site bucket to `RemovalPolicy.RETAIN`, so destroying the stack leaves the content intact. Every prefixed environment — staging and branch deploys — keeps `DESTROY` with auto-delete, so they tear down cleanly. Using the construct directly, this is the `retainContent` prop, defaulting to `false`.
 
+Production stacks also get CloudFormation termination protection, so nothing can delete them — not `cdk destroy`, the console, or a cleanup workflow that resolved the wrong branch — until someone turns it off by hand (`aws cloudformation update-termination-protection --no-enable-termination-protection`). Staging and branch stacks stay unprotected so they can be torn down.
+
 ## Releasing
 
 Releases are cut automatically by the GitHub Actions pipeline (`.github/workflows/build-pipeline.yml`). Every push to `main` that passes build + test:

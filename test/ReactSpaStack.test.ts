@@ -84,6 +84,16 @@ describe("ReactSpaStack S3 bucket", () => {
     template.resourceCountIs("Custom::S3AutoDeleteObjects", 0)
   })
 
+  test("carries termination protection through to the synthesized stack", () => {
+    const app = new App()
+    new ReactSpaStack(app, "TestStack", VALID_DOMAIN, VALID_SOURCE, {
+      ...STACK_ENV,
+      terminationProtection: true
+    })
+
+    expect(app.synth().getStackByName("TestStack").terminationProtection).toBe(true)
+  })
+
   test("blocks all public access", () => {
     const template = buildStack()
 
