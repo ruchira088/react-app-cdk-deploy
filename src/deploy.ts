@@ -99,7 +99,11 @@ export const deployReactSpa = async (config: DeployReactSpaConfig): Promise<void
         account: process.env.CDK_DEFAULT_ACCOUNT,
         region: "us-east-1"
       },
-      retainContent: prefix == null
+      retainContent: prefix == null,
+      // CloudFormation refuses to delete a stack with termination protection, whatever
+      // asks: `cdk destroy`, the console, or a cleanup workflow that resolved the wrong
+      // branch. Production is never torn down by tooling, so it is always protected.
+      terminationProtection: prefix == null
     }
   )
 }
