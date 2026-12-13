@@ -18,8 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # Every version the `engines` field admits: the oldest still-supported LTS and the current one.
-        node: [22, 24]
+        # Every major the `engines` field admits that is still supported. Add new LTS lines here as they ship.
+        node: [26]
 
     steps:
       - name: Checkout code

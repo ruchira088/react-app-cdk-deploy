@@ -6,7 +6,7 @@ Provisions: S3 bucket → CloudFront behind an Origin Access Control (with SPA `
 
 ## Requirements
 
-- **Node.js >= 22**
+- **Node.js >= 26**
 - **`aws-cdk-lib` ^2.279.0** and **`constructs` ^10.0.0** — declared as peer dependencies, so your `cdk-deploy` project must install them itself. npm 7+ will auto-install them if they're missing, but pin them explicitly so your CDK CLI and construct library stay on the same version.
 
 The only runtime dependency this package pulls in is [`simple-git`](https://www.npmjs.com/package/simple-git) (^4.3.0), used to resolve the current branch and commit hash at deploy time.
@@ -20,14 +20,16 @@ In your React app's `cdk-deploy/package.json`:
 ```json
 {
   "dependencies": {
-    "react-app-cdk-deploy": "github:ruchira088/react-app-cdk-deploy#v1",
+    "react-app-cdk-deploy": "github:ruchira088/react-app-cdk-deploy#v2",
     "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.0.0"
   }
 }
 ```
 
-Pin to the moving major alias (`#v1`) to always pick up the latest `v1.x` release, or pin to an exact tag (e.g. `#v1.1.0`) for a reproducible build.
+Pin to the moving major alias (`#v2`) to always pick up the latest `v2.x` release, or pin to an exact tag (e.g. `#v2.0.0`) for a reproducible build.
+
+`v2` requires Node.js 26 or later. Projects still on Node 22 or 24 can stay on `#v1`, which is frozen at `v1.1.11` and gets no further updates.
 
 In your `cdk-deploy/bin/cdk-deploy.ts`:
 
@@ -75,12 +77,12 @@ Production deploys (`main` + `ENVIRONMENT=production`) set the site bucket to `R
 
 Releases are cut automatically by the GitHub Actions pipeline (`.github/workflows/build-pipeline.yml`). Every push to `main` that passes build + test:
 
-1. Computes the next patch under the `major.minor` in `package.json` (e.g. `1.1` → `v1.1.0`, `v1.1.1`, …) by inspecting existing tags.
+1. Computes the next patch under the `major.minor` in `package.json` (e.g. `2.0` → `v2.0.0`, `v2.0.1`, …) by inspecting existing tags.
 2. Bumps the `version` in `package.json` (+ lockfile) to the new value and commits it back to `main` with a `[skip ci]` message (so the bump commit doesn't retrigger the pipeline).
-3. Creates the immutable release tag (`v1.1.x`) on that bump commit and a GitHub release with auto-generated notes.
-4. Force-moves the major alias tag (`v1`) to point at that newest release, so `#v1` consumers track the latest.
+3. Creates the immutable release tag (`v2.0.x`) on that bump commit and a GitHub release with auto-generated notes.
+4. Force-moves the major alias tag (`v2`) to point at that newest release, so `#v2` consumers track the latest.
 
-To start a new minor or major line, bump the `version` in `package.json` (e.g. to `1.2.0` or `2.0.0`) and push to `main`; the next release will continue from there.
+To start a new minor or major line, bump the `version` in `package.json` (e.g. to `2.1.0` or `3.0.0`) and push to `main`; the next release will continue from there.
 
 ## Lower-level API
 

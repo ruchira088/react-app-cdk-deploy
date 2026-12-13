@@ -1,6 +1,6 @@
 {
   "name": "react-app-cdk-deploy",
-  "version": "1.1.11",
+  "version": "2.0.0",
   "description": "Shared CDK construct + deploy helper for React SPAs hosted under ruchij.com (CloudFront + S3 + ACM + Route53).",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -17,7 +17,7 @@
     "prepare": "npm run build"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "repository": {
     "type": "git",
@@ -36,7 +36,7 @@
     "@swc/core": "^1.16.30",
     "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.0.0",
     "jest": "^30.5.2",

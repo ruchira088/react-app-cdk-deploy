@@ -23,7 +23,7 @@ CI (`.github/workflows/build-pipeline.yml`) runs exactly `npm ci` → `npm run b
 
 ## Dependencies
 
-Node engine: `>=22`.
+Node engine: `>=26`.
 
 | Kind | Package | Range |
 |---|---|---|
@@ -35,7 +35,7 @@ Node engine: `>=22`.
 | dev | `@swc/jest` | `^0.2.39` |
 | dev | `jest` | `^30.5.2` |
 | dev | `@types/jest` | `^30.0.0` |
-| dev | `@types/node` | `^24.19.5` |
+| dev | `@types/node` | `^26.6.12` |
 | dev | `aws-cdk-lib`, `constructs` | mirror the peer ranges |
 
 `aws-cdk-lib` and `constructs` are **peer** dependencies: consumers supply them, and they are duplicated in `devDependencies` only so this repo can build and test. Keep the two copies of each range in sync — a peer range the repo itself doesn't satisfy will pass CI and break consumers.
@@ -95,8 +95,8 @@ That suite mocks `simple-git` and `../src/ReactSpaStack`, then reads `ReactSpaSt
 
 ## Releasing
 
-Fully automated on push to `main` — do not hand-create tags or bump the patch version. The pipeline reads `major.minor` from `package.json`, finds the highest existing `v<major>.<minor>.*` tag, increments the patch, commits the bump back to `main` with `[skip ci]`, tags it, creates a GitHub release, and force-moves the major alias tag (`v1`) onto it.
+Fully automated on push to `main` — do not hand-create tags or bump the patch version. The pipeline reads `major.minor` from `package.json`, finds the highest existing `v<major>.<minor>.*` tag, increments the patch, commits the bump back to `main` with `[skip ci]`, tags it, creates a GitHub release, and force-moves the major alias tag (`v<major>`, currently `v2`) onto it.
 
 To open a new minor/major line, edit `version` in `package.json` (e.g. `1.1.0`) and push.
 
-**Consumers install from a git tag** (`github:ruchira088/react-app-cdk-deploy#v1`), not from a registry. `dist/` is gitignored, so it does not exist in a fresh clone or in the tag — the `prepare` script is what builds it at install time on the consumer's machine. Breaking `prepare`, or dropping `dist`/`src`/`tsconfig.json` from the `files` array, ships an unusable package even though local builds and tests pass.
+**Consumers install from a git tag** (`github:ruchira088/react-app-cdk-deploy#v2`), not from a registry. `dist/` is gitignored, so it does not exist in a fresh clone or in the tag — the `prepare` script is what builds it at install time on the consumer's machine. Breaking `prepare`, or dropping `dist`/`src`/`tsconfig.json` from the `files` array, ships an unusable package even though local builds and tests pass.
