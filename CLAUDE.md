@@ -30,8 +30,8 @@ Node engine: `>=26`.
 | peer | `aws-cdk-lib` | `^2.279.0` |
 | peer | `constructs` | `^10.0.0` |
 | runtime | `simple-git` | `^4.3.0` |
-| dev | `typescript` | `~7.0.2` |
-| dev | `@swc/core` | `^1.16.30` |
+| dev | `typescript` | `~7.1.2` |
+| dev | `@swc/core` | `^1.16.32` |
 | dev | `@swc/jest` | `^0.2.39` |
 | dev | `jest` | `^30.5.2` |
 | dev | `@types/jest` | `^30.0.0` |
@@ -48,7 +48,7 @@ Node engine: `>=26`.
 
 ## Toolchain constraints
 
-**TypeScript 7 is the native (Go) compiler.** The `typescript` npm package no longer exposes the JavaScript compiler API. Consequences that are easy to trip over:
+**TypeScript 7 is the native (Go) compiler.** The `typescript` npm package no longer exposes the classic JavaScript compiler API: the main export is only `version`/`versionMajorMinor`, and the new API under subpaths such as `typescript/sync` is not a drop-in replacement. Consequences that are easy to trip over:
 
 - `ts-jest` **cannot work** and was deliberately removed. Jest transpiles via `@swc/jest`, which strips types *without* type-checking. Type safety in tests comes solely from the separate `npm run typecheck` step — if you make `npm test` skip it, tests stop being type-checked. Don't reinstall ts-jest to "fix" a transform issue.
 - Any tool needing `ts.transpileModule`/`ts.createProgram` needs `@typescript/typescript6` instead; `@typescript/native` does not exist on npm despite ts-jest's error message suggesting it.

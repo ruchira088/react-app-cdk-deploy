@@ -11,7 +11,7 @@ Provisions: S3 bucket → CloudFront behind an Origin Access Control (with SPA `
 
 The only runtime dependency this package pulls in is [`simple-git`](https://www.npmjs.com/package/simple-git) (^4.3.0), used to resolve the current branch and commit hash at deploy time.
 
-Because consumers install straight from a git tag, the `prepare` script compiles TypeScript on install — so `typescript` (~7.0.2) is fetched as part of the install too.
+Because consumers install straight from a git tag, the `prepare` script compiles TypeScript on install — so `typescript` (~7.1.2) is fetched as part of the install too.
 
 ## Usage
 

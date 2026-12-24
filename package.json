@@ -33,16 +33,16 @@
     "simple-git": "^4.3.0"
   },
   "devDependencies": {
-    "@swc/core": "^1.16.30",
+    "@swc/core": "^1.16.32",
     "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
     "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.0.0",
     "jest": "^30.5.2",
-    "typescript": "~7.0.2"
+    "typescript": "~7.1.2"
   },
   "allowScripts": {
-    "@swc/core@1.16.30": true
+    "@swc/core@1.16.32": true
   }
 }
